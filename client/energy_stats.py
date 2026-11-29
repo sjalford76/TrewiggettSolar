@@ -33,7 +33,7 @@ if __name__ == "__main__":
     load_dotenv()
 
     system_manager = SystemManager()
-    system_id = system_manager.get_system_id("Stables")
+    system_id = system_manager.get_system_id("Lodge")
 
     connection = UserPasswordConnection()
 

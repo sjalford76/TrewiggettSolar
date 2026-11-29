@@ -28,15 +28,7 @@ class UserPasswordConnection:
                       
         return data.get("accessToken")
 
-    def get_system(self):
-        url = os.getenv("BASE_URL") + f'/openapi/system'
-        headers = {
-            "Authorization": f"Bearer {self.token}"
-        }
-        response = requests.get(url, headers=headers)
-        response.raise_for_status()
-        
-        return json.loads(response.json().get("data"))
+   
 
 def main():
     load_dotenv()

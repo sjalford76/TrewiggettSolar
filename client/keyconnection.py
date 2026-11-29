@@ -3,6 +3,7 @@ import os
 import json
 import requests
 from dotenv import load_dotenv
+import pprint
 
 import base64
 
@@ -37,4 +38,12 @@ if __name__ == "__main__":
     load_dotenv()
     connection = KeyConnection()
     token = connection.get_token()
-    print(token)
+
+    from client.systemmanager import SystemManager
+    system_manager = SystemManager()
+    systems = system_manager.get_systems(token)
+
+    for s in systems:
+        pprint.pprint(s)
+    
+    
