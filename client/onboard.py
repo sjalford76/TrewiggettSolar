@@ -24,7 +24,7 @@ if __name__ == "__main__":
     token = connection.get_token()
 
     system_manager = SystemManager()
-    systems = list(['DQDPD1793788303','LVPXV1793721978'])#system_manager.get_all_systems().values())
+    systems = list()#system_manager.get_all_systems().values())
 
     print("Onboarding systems...")
     print("Systems to onboard:", systems)

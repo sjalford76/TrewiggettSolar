@@ -5,6 +5,7 @@ import pprint
 from dotenv import load_dotenv
 import os
 import requests
+from client.systemmanager import SystemManager
 
 class UserPasswordConnection:
     def __init__(self):
@@ -33,7 +34,8 @@ class UserPasswordConnection:
 def main():
     load_dotenv()
     connection = UserPasswordConnection()
-    systems = connection.get_system()
+    system_manager = SystemManager()
+    systems = system_manager.get_systems(connection.token)
     pprint.pprint(systems)
     with open("system.json", "w") as f:
         system = {system.get("systemName")[7:]: system.get("systemId") for system in systems}
